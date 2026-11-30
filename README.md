@@ -38,25 +38,58 @@ Modern, HACS-compatible Home Assistant custom integration for **Google WiFi**, *
 
 > If you already have a reusable master token (`aas_et/...`), you can paste it directly along with the `android_id` used to mint it.
 
-## Example Automations / n8n Calls
+## Example Automation: Prioritize PS5 When PlayStation Network Is Online
 
-Prioritize a device for 4 hours (using its friendly name or station ID):
-
-```yaml
-action: googlewifi.prioritize_device
-data:
-  device_id: "Simulador"
-  duration_hours: 4
-```
-
-Clear active prioritization:
+This automation uses the Home Assistant **PlayStation Network** integration to automatically prioritize the `"PS5"` device on Google WiFi for 4 hours whenever your PlayStation account comes online, and clears prioritization when you go offline:
 
 ```yaml
-action: googlewifi.clear_prioritization
+alias: Prioritize PS5 when PlayStation is online
+description: Prioritize the PS5 on Google WiFi while PlayStation Network status is online
+mode: restart
+triggers:
+  - trigger: state
+    entity_id: sensor.your_psn_username_status
+    to: "online"
+    id: psn_online
+  - trigger: state
+    entity_id: sensor.your_psn_username_status
+    to: "offline"
+    for:
+      minutes: 5
+    id: psn_offline
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: psn_online
+        sequence:
+          - action: googlewifi.prioritize_device
+            data:
+              device_id: "PS5"
+              duration_hours: 4
+      - conditions:
+          - condition: trigger
+            id: psn_offline
+        sequence:
+          - action: googlewifi.clear_prioritization
 ```
+
+> Replace `sensor.your_psn_username_status` with your PlayStation Network status entity ID, and `"PS5"` with the exact friendly name (or station ID) of your console as shown in Google Home / Google WiFi.
 
 ## Development & Testing
 
 ```bash
 pytest
 ```
+
+## Credits & Acknowledgments
+
+This integration is based on and builds upon the work of:
+
+- **Tim Empringham ([@djtimca](https://github.com/djtimca))** — creator of the original [`googlewifi-api`](https://github.com/djtimca/googlewifi-api) Python library and the original [`hagooglewifi`](https://github.com/djtimca/hagooglewifi) Home Assistant integration.
+- **Ruslan Sayfutdinov ([@KapJI](https://github.com/KapJI))** and contributors to [`googlewifi-api`](https://github.com/djtimca/googlewifi-api).
+- **Simon Weber ([@simon-weber](https://github.com/simon-weber))** — creator of [`gpsoauth`](https://github.com/simon-weber/gpsoauth) used for Google Play Services OAuth token exchange.
+
+## License
+
+Licensed under the Apache License, Version 2.0. See [LICENCE](LICENCE) and [LICENSE.txt](LICENSE.txt) for details.
