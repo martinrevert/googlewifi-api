@@ -1,0 +1,118 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Google WiFi",
+        "description": "Enter your Google account email and either a one-time `oauth_token` cookie (`oauth2_4/...`) from https://accounts.google.com/EmbeddedSetup (it will be exchanged automatically) or an existing master token (`aas_et/...`).",
+        "data": {
+          "email": "Google Account Email",
+          "token": "OAuth Token or Master Token",
+          "android_id": "Android ID (optional)"
+        },
+        "data_description": {
+          "email": "The Google account that owns or manages your Google / Nest WiFi network.",
+          "token": "Paste either the `oauth_token` cookie (`oauth2_4/...`) or a reusable master token (`aas_et/...`).",
+          "android_id": "Leave blank to auto-generate one when using an `oauth_token`. Required only if reusing an existing master token."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Google WiFi",
+        "description": "The stored Google token for **{email}** was rejected. Paste a fresh `oauth_token` cookie (`oauth2_4/...`) from https://accounts.google.com/EmbeddedSetup or a valid master token.",
+        "data": {
+          "token": "OAuth Token or Master Token",
+          "android_id": "Android ID (optional)"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Google WiFi",
+        "description": "Update your Google WiFi credentials by pasting a fresh `oauth_token` (`oauth2_4/...`) or master token (`aas_et/...`).",
+        "data": {
+          "email": "Google Account Email",
+          "token": "OAuth Token or Master Token",
+          "android_id": "Android ID (optional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid token or credentials rejected by Google.",
+      "cannot_connect": "Could not connect to Google WiFi services. Please try again.",
+      "no_systems": "Authentication succeeded, but no Google WiFi networks were found on this account.",
+      "unknown": "Unexpected error occurred. Check the Home Assistant logs for details."
+    },
+    "abort": {
+      "already_configured": "This Google account is already configured.",
+      "reauth_successful": "Re-authentication succeeded.",
+      "reconfigure_successful": "Configuration updated successfully.",
+      "unique_id_mismatch": "The Google account email must match the existing entry."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Google WiFi Options",
+        "description": "Configure how often Google WiFi is polled and the default prioritization duration for device switches.",
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "prioritization_hours": "Default prioritization duration (hours)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "wan_connectivity": {
+        "name": "WAN"
+      },
+      "ap_connectivity": {
+        "name": "Status"
+      },
+      "device_connectivity": {
+        "name": "Connected"
+      }
+    },
+    "sensor": {
+      "prioritized_device": {
+        "name": "Prioritized device"
+      },
+      "connected_devices": {
+        "name": "Connected devices"
+      },
+      "download_speed": {
+        "name": "Download rate"
+      },
+      "upload_speed": {
+        "name": "Upload rate"
+      },
+      "firmware_version": {
+        "name": "Firmware version"
+      }
+    },
+    "switch": {
+      "prioritize_device": {
+        "name": "Prioritize"
+      },
+      "pause_device": {
+        "name": "Pause internet"
+      }
+    },
+    "button": {
+      "clear_prioritization": {
+        "name": "Clear prioritization"
+      },
+      "restart_system": {
+        "name": "Restart network"
+      },
+      "run_speed_test": {
+        "name": "Run speed test"
+      },
+      "restart_ap": {
+        "name": "Restart"
+      }
+    },
+    "light": {
+      "status_light": {
+        "name": "Status light"
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conectar Google WiFi",
+        "description": "Ingresá el email de tu cuenta de Google y pegá la cookie `oauth_token` (`oauth2_4/...`) obtenida en https://accounts.google.com/EmbeddedSetup (se canjea automáticamente) o un master token existente (`aas_et/...`).",
+        "data": {
+          "email": "Email de la cuenta de Google",
+          "token": "OAuth Token o Master Token",
+          "android_id": "Android ID (opcional)"
+        },
+        "data_description": {
+          "email": "La cuenta de Google que administra tu red Google / Nest WiFi.",
+          "token": "Pegá la cookie `oauth_token` (`oauth2_4/...`) o un master token reutilizable (`aas_et/...`).",
+          "android_id": "Dejalo vacío para generarlo automáticamente al usar un `oauth_token`. Solo es necesario si ya tenés un master token."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-autenticar Google WiFi",
+        "description": "Google rechazó el token guardado para **{email}**. Pegá una cookie `oauth_token` nueva (`oauth2_4/...`) desde https://accounts.google.com/EmbeddedSetup o un master token válido.",
+        "data": {
+          "token": "OAuth Token o Master Token",
+          "android_id": "Android ID (opcional)"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigurar Google WiFi",
+        "description": "Actualizá tus credenciales de Google WiFi pegando un nuevo `oauth_token` (`oauth2_4/...`) o master token (`aas_et/...`).",
+        "data": {
+          "email": "Email de la cuenta de Google",
+          "token": "OAuth Token o Master Token",
+          "android_id": "Android ID (opcional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Token inválido o rechazado por Google.",
+      "cannot_connect": "No se pudo conectar con los servicios de Google WiFi. Intentá nuevamente.",
+      "no_systems": "La autenticación funcionó, pero no se encontraron redes Google WiFi en esta cuenta.",
+      "unknown": "Ocurrió un error inesperado. Revisá los logs de Home Assistant."
+    },
+    "abort": {
+      "already_configured": "Esta cuenta de Google ya está configurada.",
+      "reauth_successful": "Re-autenticación exitosa.",
+      "reconfigure_successful": "Configuración actualizada correctamente.",
+      "unique_id_mismatch": "El email debe coincidir con la cuenta ya configurada."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opciones de Google WiFi",
+        "description": "Configurá el intervalo de actualización y la duración por defecto de priorización para los switches de dispositivos.",
+        "data": {
+          "scan_interval": "Intervalo de actualización (segundos)",
+          "prioritization_hours": "Duración de priorización por defecto (horas)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "wan_connectivity": {
+        "name": "WAN"
+      },
+      "ap_connectivity": {
+        "name": "Estado"
+      },
+      "device_connectivity": {
+        "name": "Conectado"
+      }
+    },
+    "sensor": {
+      "prioritized_device": {
+        "name": "Dispositivo priorizado"
+      },
+      "connected_devices": {
+        "name": "Dispositivos conectados"
+      },
+      "download_speed": {
+        "name": "Velocidad de descarga"
+      },
+      "upload_speed": {
+        "name": "Velocidad de subida"
+      },
+      "firmware_version": {
+        "name": "Versión de firmware"
+      }
+    },
+    "switch": {
+      "prioritize_device": {
+        "name": "Priorizar"
+      },
+      "pause_device": {
+        "name": "Pausar internet"
+      }
+    },
+    "button": {
+      "clear_prioritization": {
+        "name": "Quitar priorización"
+      },
+      "restart_system": {
+        "name": "Reiniciar red"
+      },
+      "run_speed_test": {
+        "name": "Ejecutar test de velocidad"
+      },
+      "restart_ap": {
+        "name": "Reiniciar"
+      }
+    },
+    "light": {
+      "status_light": {
+        "name": "Luz de estado"
+      }
+    }
+  }
+}

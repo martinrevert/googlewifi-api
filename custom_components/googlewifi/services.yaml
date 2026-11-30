@@ -1,0 +1,72 @@
+prioritize_device:
+  name: Prioritize device
+  description: Prioritize bandwidth for a specific device on your Google WiFi network.
+  fields:
+    device_id:
+      name: Device ID or name
+      description: Station ID or exact friendly name of the device to prioritize.
+      required: true
+      example: "Simulador"
+      selector:
+        text:
+    duration_hours:
+      name: Duration (hours)
+      description: Number of hours to prioritize the device (1 to 6).
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 6
+          step: 1
+          unit_of_measurement: h
+          mode: slider
+    system_id:
+      name: System ID
+      description: Optional Google WiFi system ID (only required if you have multiple networks).
+      required: false
+      selector:
+        text:
+
+clear_prioritization:
+  name: Clear prioritization
+  description: Clear any active device prioritization on your Google WiFi network.
+  fields:
+    system_id:
+      name: System ID
+      description: Optional Google WiFi system ID (only required if you have multiple networks).
+      required: false
+      selector:
+        text:
+
+restart_system:
+  name: Restart network
+  description: Restart the entire Google WiFi / Nest WiFi mesh network.
+  fields:
+    system_id:
+      name: System ID
+      description: Optional Google WiFi system ID (only required if you have multiple networks).
+      required: false
+      selector:
+        text:
+
+restart_ap:
+  name: Restart access point
+  description: Restart a specific Google WiFi access point.
+  fields:
+    ap_id:
+      name: Access Point ID
+      description: ID of the access point to reboot.
+      required: true
+      selector:
+        text:
+
+run_speed_test:
+  name: Run WAN speed test
+  description: Run a WAN speed test on your Google WiFi network.
+  fields:
+    system_id:
+      name: System ID
+      description: Optional Google WiFi system ID (only required if you have multiple networks).
+      required: false
+      selector:
+        text:

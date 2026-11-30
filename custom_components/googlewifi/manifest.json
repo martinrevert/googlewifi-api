@@ -1,0 +1,16 @@
+{
+  "domain": "googlewifi",
+  "name": "Google WiFi",
+  "codeowners": [
+    "@martinrevert"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/martinrevert/googlewifi-api",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/martinrevert/googlewifi-api/issues",
+  "requirements": [
+    "gpsoauth==2.0.0"
+  ],
+  "version": "1.0.0"
+}
