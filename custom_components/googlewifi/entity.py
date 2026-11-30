@@ -2,13 +2,47 @@
 
 from __future__ import annotations
 
+import inspect
 from typing import Any
 
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import CONNECTION_NETWORK_MAC, DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
 from .coordinator import GoogleWifiDataUpdateCoordinator
+
+_SUPPORTS_VIA_DEVICE_ID = (
+    "via_device_id" in inspect.signature(dr.DeviceRegistry.async_get_or_create).parameters
+)
+
+
+def _get_via_device_kwargs(
+    coordinator: GoogleWifiDataUpdateCoordinator, system_id: str
+) -> dict[str, Any]:
+    """Return via_device_id (HA 2026.8+) or legacy via_device kwargs."""
+    if not _SUPPORTS_VIA_DEVICE_ID:
+        return {"via_device": (DOMAIN, system_id)}
+
+    via_device_id = coordinator.system_device_ids.get(system_id)
+    if via_device_id is None and coordinator.hass is not None:
+        if hasattr(dr, "async_get_device_id_by_identifier"):
+            via_device_id = dr.async_get_device_id_by_identifier(
+                coordinator.hass,
+                (DOMAIN, system_id),
+                config_entry_id=coordinator.config_entry.entry_id,
+            )
+        else:
+            dev_reg = dr.async_get(coordinator.hass)
+            device = dev_reg.async_get_device(identifiers={(DOMAIN, system_id)})
+            if device is not None:
+                via_device_id = device.id
+        if via_device_id is not None:
+            coordinator.system_device_ids[system_id] = via_device_id
+
+    if via_device_id is not None:
+        return {"via_device_id": via_device_id}
+    return {}
 
 
 def get_system_name(system_id: str, system: dict[str, Any]) -> str:
@@ -111,11 +145,11 @@ class GoogleWifiAccessPointEntity(CoordinatorEntity[GoogleWifiDataUpdateCoordina
         props = self.ap_data.get("accessPointProperties") or {}
         return DeviceInfo(
             identifiers={(DOMAIN, f"ap_{self._ap_id}")},
-            via_device=(DOMAIN, self._system_id),
             manufacturer="Google",
             model=props.get("hardwareType", "Google WiFi Access Point"),
             sw_version=props.get("firmwareVersion"),
             name=get_ap_name(self._ap_id, self.ap_data),
+            **_get_via_device_kwargs(self.coordinator, self._system_id),
         )
 
 
@@ -159,7 +193,7 @@ class GoogleWifiDeviceEntity(CoordinatorEntity[GoogleWifiDataUpdateCoordinator])
         return DeviceInfo(
             identifiers={(DOMAIN, f"device_{self._device_id}")},
             connections=connections,
-            via_device=(DOMAIN, self._system_id),
             model=station.get("friendlyType"),
             name=get_device_name(self._device_id, station),
+            **_get_via_device_kwargs(self.coordinator, self._system_id),
         )

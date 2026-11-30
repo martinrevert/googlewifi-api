@@ -50,6 +50,7 @@ class GoogleWifiDataUpdateCoordinator(DataUpdateCoordinator[dict[str, dict[str, 
             update_interval=timedelta(seconds=scan_interval),
         )
         self.api = api
+        self.system_device_ids: dict[str, str] = {}
 
     @property
     def default_prioritization_hours(self) -> int:

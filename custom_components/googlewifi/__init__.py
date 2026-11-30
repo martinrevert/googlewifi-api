@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import GoogleWifiApi
@@ -15,6 +16,7 @@ from .const import (
     PLATFORMS,
 )
 from .coordinator import GoogleWifiDataUpdateCoordinator
+from .entity import get_system_name
 from .services import async_register_services, async_unregister_services
 
 type GoogleWifiConfigEntry = ConfigEntry[GoogleWifiDataUpdateCoordinator]
@@ -34,6 +36,17 @@ async def async_setup_entry(
 
     coordinator = GoogleWifiDataUpdateCoordinator(hass, api, entry)
     await coordinator.async_config_entry_first_refresh()
+
+    device_registry = dr.async_get(hass)
+    for system_id, system in (coordinator.data or {}).items():
+        system_device = device_registry.async_get_or_create(
+            config_entry_id=entry.entry_id,
+            identifiers={(DOMAIN, system_id)},
+            manufacturer="Google",
+            model="Google / Nest WiFi System",
+            name=get_system_name(system_id, system),
+        )
+        coordinator.system_device_ids[system_id] = system_device.id
 
     entry.runtime_data = coordinator
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
